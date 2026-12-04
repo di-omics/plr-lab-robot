@@ -1,5 +1,7 @@
 # plr-lab-robot
 
+[![ci](https://github.com/di-omics/plr-lab-robot/actions/workflows/ci.yml/badge.svg)](https://github.com/di-omics/plr-lab-robot/actions/workflows/ci.yml)
+
 PyLabRobot LabRobot: bring a robotic arm under PyLabRobot control, then give it eyes and hands.
 
 > The Python package is `plr_lr` (short, for imports). The repository is named
@@ -7,8 +9,8 @@ PyLabRobot LabRobot: bring a robotic arm under PyLabRobot control, then give it 
 
 PyLabRobot ships an arm front end (`ExperimentalSCARA`) and a hardware driver
 (PreciseFlex), but no simulation backend, so the arm API cannot be exercised
-without a physical robot. `plr-lr` closes that gap and builds two layers on top,
-in three phases:
+without a physical robot. `plr-lr` closes that gap and builds 2 layers on top,
+in 3 phases:
 
 ```
   arm  -->  vision  -->  manipulation
@@ -81,7 +83,7 @@ decap = DecapSkill(wc.arm, wc.world, "sample_tube",
 result = await decap.run()       # rotates while lifting by thread pitch, then verifies
 ```
 
-Run the three worked examples end to end:
+Run the 3 worked examples end to end:
 
 ```bash
 PYTHONPATH=. python examples/01_stand_up_arm.py
@@ -108,7 +110,7 @@ plr_lr/
     grasp.py          grasp planning for caps
     decap.py          DecapSkill / RecapSkill
   qc.py               readiness gate (setup, home, gripper, hand-eye rms)
-examples/             one runnable script per phase
+examples/             1 runnable script per phase
 tests/                plant-and-recover validation
 ```
 
@@ -120,9 +122,9 @@ python -m unittest discover -s tests -t .
 
 The suite plants ground truth and scores recovery: the hand-eye transform is
 recovered to sub-micron RMS, the guided pick recovers a known offset, and decap
-flips and verifies the capped state. The readiness gate in `qc.py` mirrors the
-di-omics wet-lab QC shape so the same pass/fail reporting carries into hardware
-bring-up.
+flips and verifies the capped state. The readiness gate in `qc.py` is a set of named pass/fail checks that passes only
+when every check passes, so the same report shape can carry into hardware bring-up
+once a hardware backend exposes `is_set_up` and `homed`.
 
 ## On hardware
 

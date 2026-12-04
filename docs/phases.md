@@ -11,7 +11,7 @@ Goal: exercise the full PyLabRobot arm API with no hardware, then move plates.
 `drop_resource`, `open_gripper`, `close_gripper`, `is_gripper_closed`, `halt`,
 `get_joint_position`, `get_cartesian_position`, `freedrive_mode`, `end_freedrive_mode`.
 
-It adds three things a bring-up needs:
+It adds 3 things a bring-up needs:
 
 - a **home interlock**: motion before `home()` raises `ArmNotHomedError`, matching
   the interlock a real controller enforces;
