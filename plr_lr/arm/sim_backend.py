@@ -1,7 +1,7 @@
 """A simulation backend for a plate-handling robotic arm.
 
-PyLabRobot ships an arm front end (``ExperimentalSCARA``) and a hardware driver
-(PreciseFlex) but no simulation backend, so you cannot exercise the arm API
+PyLabRobot 0.2 ships an arm front end (``ExperimentalSCARA``) and a hardware
+driver (PreciseFlex) but no simulation backend, so you cannot exercise the arm API
 without a physical robot. ``SimulationArmBackend`` fills that gap: it implements
 the full ``SCARABackend`` interface, tracks joint and Cartesian state, gripper
 state, and whether a plate is held, enforces a workspace envelope and a home

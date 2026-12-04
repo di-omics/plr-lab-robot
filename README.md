@@ -7,10 +7,10 @@ PyLabRobot LabRobot: bring a robotic arm under PyLabRobot control, then give it 
 > The Python package is `plr_lr` (short, for imports). The repository is named
 > `plr-lab-robot` so its purpose is obvious at a glance; they are the same project.
 
-PyLabRobot ships an arm front end (`ExperimentalSCARA`) and a hardware driver
-(PreciseFlex), but no simulation backend, so the arm API cannot be exercised
-without a physical robot. `plr-lr` closes that gap and builds 2 layers on top,
-in 3 phases:
+PyLabRobot 0.2 (this repo pins `pylabrobot>=0.2,<1.0`) ships an arm front end
+(`ExperimentalSCARA`) and a hardware driver (PreciseFlex), but no simulation
+backend, so the arm API cannot be exercised without a physical robot. `plr-lr`
+closes that gap and builds 2 layers on top, in 3 phases:
 
 ```
   arm  -->  vision  -->  manipulation
